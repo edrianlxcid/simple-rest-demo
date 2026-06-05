@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cliente Java Frontend</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { color: #333; text-align: center; }
+        .mensaje-caja { background: #eef; padding: 10px; margin-bottom: 10px; border-left: 5px solid #4a90e2; border-radius: 4px; }
+        .autor { font-weight: bold; color: #4a90e2; }
+        .fecha { font-size: 0.8em; color: #888; float: right; }
+        form { margin-top: 20px; background: #fff8e1; padding: 15px; border-radius: 4px; border: 1px solid #ffe082;}
+        input[type="text"] { width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;}
+        button { background-color: #4a90e2; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-weight: bold;}
+        button:hover { background-color: #357abd; }
+        .explicacion { background-color: #dcedc8; padding: 15px; margin-bottom: 20px; border-radius: 4px; font-size: 0.9em; line-height: 1.5; border: 1px solid #aed581; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📚 Aprendiendo API REST</h1>
+    
+    <div class="explicacion">
+        <strong>¿Qué está pasando aquí?</strong><br>
+        Esta página fue generada por el controlador <code>MensajeWebController</code> (tu Frontend en Java usando Thymeleaf).<br>
+        Para mostrar esta lista de mensajes, el Frontend acaba de hacer internamente una petición <strong>GET</strong> a la verdadera API REST ubicada en <code>http://localhost:8081/api/mensajes</code>.<br><br>
+        <em>Si visitas la URL de la API directamente en el navegador, verás los datos crudos en formato JSON.</em>
+    </div>
+
+    <h3>Mensajes Recibidos de la API (GET)</h3>
+    
+    <!-- Aquí usamos Thymeleaf para iterar sobre la lista de mensajes enviada por el WebController -->
+    <div th:each="msg : ${mensajes}" class="mensaje-caja">
+        <span class="fecha" th:text="${msg.fechaHora}"></span>
+        <div class="autor" th:text="${msg.autor}"></div>
+        <div th:text="${msg.contenido}"></div>
+    </div>
+
+    <!-- Formulario tradicional web que hace POST al controlador Web, el cual luego hace POST a la API REST -->
+    <form action="/enviar-mensaje-web" method="post">
+        <h3>Enviar un nuevo mensaje a la API (POST)</h3>
+        <label>Autor:</label>
+        <input type="text" name="autor" required placeholder="Ej: Juan Pérez">
+        
+        <label>Contenido del Mensaje:</label>
+        <input type="text" name="contenido" required placeholder="Escribe tu mensaje aquí...">
+        
+        <button type="submit">Enviar Mensaje (POST)</button>
+    </form>
+</div>
+
+</body>
+</html>
